@@ -5,7 +5,8 @@ import { Button, Card, colors } from '../../components/Common/ui';
 import { QuizEngine } from '../../components/Quiz/QuizEngine';
 import { getDb } from '../../services/database/database';
 import { collectionTitle, ImportedLibrary, sourceQuiz, type ImportedReading } from '../../services/hadith/ImportedLibrary';
-import { arabicDisplayProps, sourceTextParagraphs } from '../../services/quran/presentation';
+import { arabicDisplayProps, plainSourceText, sourceTextParagraphs } from '../../services/quran/presentation';
+import { NarrationButton } from '../../services/audio/NarrationButton';
 
 /** Renders Sunnah.com source text, formatting its markup without changing any words. */
 export function SourceText({ text, arabic = false, fontSize = 32 }: { text: string; arabic?: boolean; fontSize?: number }) {
@@ -15,7 +16,7 @@ export function SourceText({ text, arabic = false, fontSize = 32 }: { text: stri
 }
 
 /** Parent-added Sunnah.com readings for children, grouped by topic. */
-export function ImportedSection({ kind, childId, fontSize, onComplete }: { kind: 'hadith' | 'dua'; childId?: number; fontSize: number; onComplete: (id: string, score?: number) => Promise<void> }) {
+export function ImportedSection({ kind, childId, fontSize, audioEnabled = false, onComplete }: { kind: 'hadith' | 'dua'; childId?: number; fontSize: number; audioEnabled?: boolean; onComplete: (id: string, score?: number) => Promise<void> }) {
   const router = useRouter();
   const [items, setItems] = useState<ImportedReading[]>([]);
   const [open, setOpen] = useState<string>();
@@ -50,6 +51,11 @@ export function ImportedSection({ kind, childId, fontSize, onComplete }: { kind:
         {open === item.id ? <>
           <SourceText text={item.record.canonicalText} arabic fontSize={fontSize} />
           <SourceText text={item.record.translation} />
+          {audioEnabled ? <>
+            <NarrationButton key={`${item.id}:ar`} text={plainSourceText(item.record.canonicalText)} language="ar" label="▶ Listen in Arabic" />
+            <NarrationButton key={`${item.id}:en`} text={plainSourceText(item.record.translation)} language="en" label="▶ Listen in English" />
+            <Text style={styles.caption}>Read aloud by your phone’s voice from the text above. It is not a recorded reciter.</Text>
+          </> : <Text style={styles.caption}>Turn on audio in Parent Mode to hear this read aloud.</Text>}
           <Text style={styles.caption}>Grading: {item.record.grades.length ? item.record.grades.map(grade => `${grade.grade} (${grade.gradedBy})`).join(', ') : 'none supplied by the source'}</Text>
           <Text style={styles.caption}>Source: Sunnah.com · {collectionTitle(item.record.collection)} {item.record.hadithNumber}.</Text>
           <Button label={saved.includes(item.id) ? '★ Saved' : '☆ Save'} secondary disabled={!childId} onPress={() => void toggle(item.id)} />

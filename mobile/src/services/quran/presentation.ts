@@ -56,3 +56,8 @@ export function sourceTextParagraphs(text: string): SourceTextParagraph[] {
   flush();
   return paragraphs;
 }
+
+/** The words of a source text without its markup, for the phone's read-aloud voice. Words are unchanged. */
+export function plainSourceText(text: string): string {
+  return sourceTextParagraphs(text).map(paragraph => paragraph.runs.map(run => run.text).join('').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+}

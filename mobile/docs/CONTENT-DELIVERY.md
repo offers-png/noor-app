@@ -68,3 +68,9 @@ Native APK build and installed acceptance results are recorded below when comple
 ## 1.2.5: every surah can be heard online
 
 Surahs whose recitation list was never synced now stream the same Alafasy recording. The address is derived from the ayah's global number (cdn.islamic.network/quran/audio/128/ar.alafasy/N.mp3), which a test checks against the publisher list for all 114 surahs. Streaming needs network access to be on in Parent Mode. To listen offline, download the surah in Content downloads; the downloaded file is then used automatically.
+
+## 1.2.6: whole 40 Hadith an-Nawawi set and read-aloud hadith
+
+In Parent Mode → Hadith & Dua library, "Whole set: 40 Hadith an-Nawawi" fetches all 42 entries from Sunnah.com (its numbering, 1–42), one request about a second apart, waiting and retrying the same number if Sunnah.com is busy (about a minute in all). The parent sees every Arabic and English text, confirms once, and the set is added together under the topic "40 Hadith an-Nawawi", shown to children in number order. If any record fails the checks, nothing is added.
+
+Sunnah.com supplies no audio. When audio is on in Parent Mode, each added hadith has "Listen in Arabic" and "Listen in English" buttons that use the phone's own text-to-speech voice to read the source text exactly as shown (markup removed, words unchanged). The app labels it as the phone's voice, not a recorded reciter. Arabic needs an Arabic voice installed in the phone's text-to-speech settings.

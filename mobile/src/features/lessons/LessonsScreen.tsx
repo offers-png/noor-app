@@ -58,7 +58,7 @@ function LessonEntry(props: LessonsScreenProps & { networkAllowed: boolean }) {
     return () => { mounted = false; };
   }, [props.category, props.developmentContent, props.childAge]));
   if (props.category === 'islam') return <LessonContent {...props} />;
-  if (!education) return <View style={styles.stack}><SourceReadingLibrary category={props.category} childId={props.childId} fontSize={props.fontSize} networkAllowed={props.networkAllowed} audioEnabled={props.narrationEnabled ?? false} onComplete={props.onComplete} onLessons={hasEducation ? () => setEducation(true) : undefined} /><ImportedSection kind={props.category === 'duas' ? 'dua' : 'hadith'} childId={props.childId} fontSize={props.fontSize} onComplete={props.onComplete} /></View>;
+  if (!education) return <View style={styles.stack}><SourceReadingLibrary category={props.category} childId={props.childId} fontSize={props.fontSize} networkAllowed={props.networkAllowed} audioEnabled={props.narrationEnabled ?? false} onComplete={props.onComplete} onLessons={hasEducation ? () => setEducation(true) : undefined} /><ImportedSection kind={props.category === 'duas' ? 'dua' : 'hadith'} childId={props.childId} fontSize={props.fontSize} audioEnabled={props.narrationEnabled ?? false} onComplete={props.onComplete} /></View>;
   return <View style={styles.stack}><Button label="← Sourced readings" secondary onPress={() => setEducation(false)} /><LessonContent {...props} /></View>;
 }
 
