@@ -4,6 +4,7 @@ import { hadithFixtures } from '../fixtures/hadith';
 import { duaFixtures } from './duas';
 import { quranReference, reviewDraft, sunnahSource } from './sources';
 import { salahReviewSections, wuduReviewSections } from '../salah/salahGuide';
+import { whyLessons } from '../why/whyIslam';
 
 const question = (id: string, prompt: string, correct: string, alternatives: string[], sourceReference: string): QuizQuestion => ({
   id, type: 'multiple-choice', prompt,
@@ -160,7 +161,7 @@ export const guideLessons: EducationLesson[] = [
       question('guide-wudu-water', 'How should we use water in wudu?', 'Use a small amount and not waste it', ['Leave the tap running', 'Use as much as possible'], 'Sahih al-Bukhari 201')] },
 ];
 
-export const allLessons: EducationLesson[] = [...hadithLessons, ...islamLessons, ...duaLessons, ...guideLessons]
+export const allLessons: EducationLesson[] = [...hadithLessons, ...islamLessons, ...duaLessons, ...guideLessons, ...whyLessons]
   .map(lesson => ({ ...lesson, ageRange: { min: 5, max: 15 } }));
 export const lessonSourceRegistry = [...new Map([
   ...allLessons.map(lesson => lesson.source), prayerTimesSource, qiblahSource, postureSource,

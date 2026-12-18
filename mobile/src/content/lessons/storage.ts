@@ -22,7 +22,7 @@ function immutableFieldsMatch(lesson: EducationLesson, original: EducationLesson
     && lesson.sections.length === original.sections.length && lesson.sections.every((section, index) => {
       const base = original.sections[index];
       return section.kind === base.kind && section.sourceReference === base.sourceReference && section.illustration === base.illustration
-        && section.audioUri === base.audioUri && section.arabic === base.arabic;
+        && section.audioUri === base.audioUri && section.arabic === base.arabic && section.quranKey === base.quranKey && section.minAge === base.minAge;
     });
 }
 /**
@@ -44,7 +44,7 @@ export async function loadStoredLessons(db: Database): Promise<EducationLesson[]
   const overrides = new Map<string, EducationLesson>();
   for (const row of rows) {
     // Other learning engines share the lessons table; they have their own adapters.
-    if (!['hadith', 'islam', 'duas'].includes(row.category)) continue;
+    if (!['hadith', 'islam', 'duas', 'why'].includes(row.category)) continue;
     const lesson = JSON.parse(row.payload_json) as EducationLesson;
     if (!lesson || lesson.id !== row.id || lesson.category !== row.category || !lesson.review || lesson.review.status !== row.status
       || !['draft', 'needs_review', 'approved', 'published'].includes(lesson.review.status)

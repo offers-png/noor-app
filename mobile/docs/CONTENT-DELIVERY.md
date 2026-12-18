@@ -74,3 +74,26 @@ Surahs whose recitation list was never synced now stream the same Alafasy record
 In Parent Mode → Hadith & Dua library, "Whole set: 40 Hadith an-Nawawi" fetches all 42 entries from Sunnah.com (its numbering, 1–42), one request about a second apart, waiting and retrying the same number if Sunnah.com is busy (about a minute in all). The parent sees every Arabic and English text, confirms once, and the set is added together under the topic "40 Hadith an-Nawawi", shown to children in number order. If any record fails the checks, nothing is added.
 
 Sunnah.com supplies no audio. When audio is on in Parent Mode, each added hadith has "Listen in Arabic" and "Listen in English" buttons that use the phone's own text-to-speech voice to read the source text exactly as shown (markup removed, words unchanged). The app labels it as the phone's voice, not a recorded reciter. Arabic needs an Arabic voice installed in the phone's text-to-speech settings.
+
+## 1.2.7 — "Why Islam?"
+
+A new home tile, **Why Islam? 🌙**, answers children's big questions in six chapters:
+who made me and why I am here; why Allah sent prophets; do we believe in the Torah and the Gospel;
+so why the Qur'an; one family of prophets; friends of other faiths.
+
+- **Only real ayahs.** Each of the 25 ayah cards is an exact excerpt of Tanzil Uthmani 1.1
+  (`src/content/why/chapters.json`, checked word for word against the publisher file in
+  `tests/why-islam.test.ts`). The reference says "(part of the ayah)" only when the excerpt is partial.
+  Recitation is Mishary Alafasy from the Islamic Network CDN, when the parent allows network access.
+- **No invented translation.** The English under each ayah is labelled "Simple meaning in our own words
+  (not a translation)". Explanations are original teaching text; there is no AI and no hadith in this set.
+- **Respectful.** Other faiths are described with the Qur'an's own words (e.g. 5:46, 29:46, 60:8, 2:256);
+  a test rejects insulting words.
+- **Age tiers.** Cards marked 8+ or 10+ show only to older children (all cards show when no age is saved).
+- **Parent review.** All six chapters ship unapproved. The tile shows "Coming soon" until a parent opens
+  them with PIN, a reviewer name, an age range and confirmation (`/guide-approve?id=why`), or turns on
+  preview content.
+- **Quiz and points.** Each chapter ends with a three-question quiz; a pass earns quiz points
+  ("Why Islam? · chapter").
+- **"I have a question".** A child can save a question (300 characters max). It stays on the phone; only
+  the parent (PIN) sees it in Review center and can mark it talked about or delete it. Nothing is uploaded.

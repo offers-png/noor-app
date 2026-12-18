@@ -41,10 +41,14 @@ export interface LessonSection {
   sourceReference?: string;
   illustration?: 'hands' | 'mouth' | 'face' | 'arms' | 'head' | 'feet' | 'standing' | 'bowing' | 'prostration' | 'sitting' | 'mosque' | 'boat' | 'ocean';
   audioUri?: string;
+  /** Qur'an ayah (surah:ayah) whose exact Tanzil text is in `arabic`; used for recitation audio. */
+  quranKey?: string;
+  /** Shown only to children of at least this age (always shown when no age is saved). */
+  minAge?: number;
 }
 export interface EducationLesson {
   id: string;
-  category: 'hadith' | 'islam' | 'duas';
+  category: 'hadith' | 'islam' | 'duas' | 'why';
   title: string;
   subtitle: string;
   topic: string;

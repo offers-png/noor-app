@@ -1,3 +1,4 @@
+import { whyLessons } from '../../content/why/whyIslam';
 import type { Database } from '../database/types';
 import { QUIZ_PASS_SCORE, RewardsRepository, type SubmitResult } from './RewardsRepository';
 
@@ -10,5 +11,6 @@ export async function awardForProgress(db: Database, childId: number, lessonId: 
   if (lessonId.startsWith('quran:memorize:')) return repository.submit({ childId, kind: 'revision', itemRef: lessonId, title: `Quran revision ${lessonId.slice('quran:memorize:'.length)}` });
   if (score === undefined || !Number.isFinite(score) || score < QUIZ_PASS_SCORE) return undefined;
   if (lessonId.startsWith('salah:')) return repository.submit({ childId, kind: 'salah_lesson', itemRef: lessonId, title: `${lessonId.slice('salah:'.length)} Salah lesson` });
-  return repository.submit({ childId, kind: 'quiz', itemRef: lessonId, title: lessonId });
+  const why = lessonId.startsWith('why:') ? whyLessons.find(lesson => `why:${lesson.id}` === lessonId) : undefined;
+  return repository.submit({ childId, kind: 'quiz', itemRef: lessonId, title: why ? `Why Islam? · ${why.title}` : lessonId });
 }

@@ -8,6 +8,7 @@ import { formatBytes, nativeRecordingFiles, RecordingStore, type RecordingWithRe
 import { formatCents, RewardsRepository, SALAH_APPROACHES, type ChildRewardSummary, type LedgerEntry, type RewardSettings, type SalahApproach } from '../../services/rewards/RewardsRepository';
 import { useAppStore } from '../../state/appStore';
 import { entryLabel } from '../rewards/RewardsScreen';
+import { WhyQuestionsCard } from '../why/WhyQuestionsCard';
 
 type Pending = LedgerEntry & { nickname: string; avatar: string };
 const parentAllowed = () => useAppStore.getState().parentUnlocked;
@@ -107,6 +108,7 @@ export default function ReviewCenter({ back }: { back: () => void }) {
       <Text style={styles.caption}>Shown in the Salah guide so your child knows which way your teacher will show the details.</Text>
       {(Object.keys(SALAH_APPROACHES) as SalahApproach[]).map(value => <Button key={value} label={`${settings?.salahApproach === value ? '✓ ' : ''}${SALAH_APPROACHES[value]}`} secondary disabled={busy} onPress={() => void run(async rewards => { await rewards.saveSettings({ salahApproach: value }, parentAllowed); })} />)}
     </Card>
+    <WhyQuestionsCard />
   </Screen>;
 }
 

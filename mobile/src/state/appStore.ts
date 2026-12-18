@@ -2,9 +2,9 @@ import { create } from 'zustand';
 import { getDb } from '../services/database/database';
 import { FamilyRepository, type ChildProfile, type Progress } from '../database/repositories/FamilyRepository';
 import { awardForProgress } from '../services/rewards/progressAwards';
-export type ModuleName='quran'|'arabic'|'hadith'|'islam'|'duas'|'salah'|'wudu'|'videos';
+export type ModuleName='quran'|'arabic'|'hadith'|'islam'|'duas'|'salah'|'wudu'|'videos'|'why';
 export interface Settings { networkEnabled:boolean; developmentContent:boolean; fontSize:number; dailyGoal:number; modules:Record<ModuleName,boolean>; highContrast:boolean; reducedMotion:boolean; audioEnabled:boolean; kidsLock:boolean }
-export const defaultSettings:Settings={networkEnabled:false,developmentContent:false,fontSize:32,dailyGoal:10,modules:{salah:true,wudu:true,quran:true,arabic:true,hadith:true,islam:true,duas:true,videos:true},highContrast:false,reducedMotion:true,audioEnabled:true,kidsLock:false};
+export const defaultSettings:Settings={networkEnabled:false,developmentContent:false,fontSize:32,dailyGoal:10,modules:{salah:true,wudu:true,quran:true,arabic:true,hadith:true,islam:true,duas:true,videos:true,why:true},highContrast:false,reducedMotion:true,audioEnabled:true,kidsLock:false};
 interface AppState {
   ready:boolean;error:string;lockSuspended:boolean;setLockSuspended:(value:boolean)=>void;children:ChildProfile[];selectedChildId:number|null;progress:Progress[];parentUnlocked:boolean;settings:Settings;
   initialize:()=>Promise<void>;refresh:()=>Promise<void>;selectChild:(id:number)=>Promise<void>;saveProgress:(id:string,score?:number,childId?:number)=>Promise<void>;updateSettings:(value:Partial<Settings>)=>Promise<void>;lock:()=>void;unlock:()=>void;
